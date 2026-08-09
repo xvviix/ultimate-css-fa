@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate CSS Mastery 🎨</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css?v=1786271853">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Vazirmatn for Persian -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        
+        <!-- سایدبار (منوی کناری) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon" style="color:var(--primary); font-size:1.5rem;">🎨</span>
+                    <span class="logo-text" style="font-family: var(--font-en); font-weight:800; letter-spacing:-0.5px;">CSS Mastery</span>
+                </div>
+                <!-- دکمه بستن ضدگلوله (بدون باگ لمسی) -->
+                <button class="close-btn" id="closeSidebar" aria-label="بستن منو">×</button>
+            </div>
+            
+            <div class="sidebar-search">
+                <input type="text" placeholder="جستجو در استایل‌ها..." disabled>
+            </div>
+
+            <nav class="sidebar-nav">
+                                <div class="nav-section">
+                    <h3 class="nav-title">فاز ۱: مبانی CSS</h3>
+                    <ul>
+                        <li class="active"><a href="#ch1"><span class="nav-icon">✨</span>فصل ۱: مقدمه و سینتکس</a></li>
+                        <li><a href="#ch2"><span class="nav-icon">🎯</span>فصل ۲: انتخاب‌گرها (Selectors)</a></li>
+                    </ul>
+                </div>
+                
+                                <div class="nav-section">
+                    <h3 class="nav-title">فاز ۲: طراحی پایه</h3>
+                    <ul>
+                        <li><a href="#ch3"><span class="nav-icon">🎨</span>فصل ۳: دنیای رنگ‌ها</a></li>
+                        <li><a href="#ch4"><span class="nav-icon">✍️</span>فصل ۴: تایپوگرافی و متن</a></li>
+                        <li><a href="#ch5"><span class="nav-icon">📦</span>فصل ۵: مدل جعبه‌ای (Box Model)</a></li>
+                    </ul>
+                </div>
+                
+                                <div class="nav-section">
+                    <h3 class="nav-title">فاز ۳: معماری چیدمان</h3>
+                    <ul>
+                        <li><a href="#ch6"><span class="nav-icon">🧱</span>فصل ۶: ویژگی Display</a></li>
+                        <li><a href="#ch7"><span class="nav-icon">🤸‍♂️</span>فصل ۷: انقلاب Flexbox</a></li>
+                        <li><a href="#ch8"><span class="nav-icon">🎛️</span>فصل ۸: قدرت CSS Grid</a></li>
+                        <li><a href="#ch9"><span class="nav-icon">📍</span>فصل ۹: موقعیت‌یابی (Positioning)</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3 class="nav-title">فاز ۴: گرافیک و انیمیشن</h3>
+                    <ul>
+                        <li><a href="#ch10"><span class="nav-icon">🎨</span>فصل ۱۰: سایه، گردی و پس‌زمینه</a></li>
+                        <li><a href="#ch11"><span class="nav-icon">🎬</span>فصل ۱۱: ترانزیشن و انیمیشن</a></li>
+                        <li><a href="#ch12"><span class="nav-icon">📱</span>فصل ۱۲: طراحی ریسپانسیو (Responsive)</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3 class="nav-title" style="color:var(--accent);">فاز نهایی</h3>
+                    <ul>
+                        <li><a href="#ch-cert" style="color:var(--accent); font-weight:bold;"><span class="nav-icon">🎓</span>دریافت گواهینامه</a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>پیشرفت شما</span>
+                        <span>۰٪</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- بخش اصلی محتوا -->
+        <div class="main-wrapper">
+            
+            <!-- هدر بالایی -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+                    <div class="breadcrumbs">
+                        <span class="crumb">آموزش <span class="en-text">CSS</span></span>
+                        <span class="separator">/</span>
+                        <span class="crumb current" id="breadcrumbCurrent">فصل ۱: مقدمه و سینتکس</span>
+                    </div>
+                </div>
+                
+                <div class="topbar-actions">
+                    <a href="sandbox.html" target="_blank" class="icon-btn" title="محیط تمرین زنده CSS" style="text-decoration:none; display:flex; justify-content:center; align-items:center; font-family: var(--font-code); font-weight: 700; font-size: 1rem; color: #10b981; text-shadow: 0 0 5px rgba(16, 185, 129, 0.4);"><span style="color:#3b82f6;">&gt;</span><span style="animation: blink 1s step-end infinite;">_</span></a>
+                    <button class="icon-btn search-toggle" id="searchToggleBtn" title="جستجو (Ctrl+K)">🔍</button>
+                    <button class="icon-btn theme-toggle" id="themeToggleBtn" title="تغییر تم">🌙</button>
+                    <button class="icon-btn bookmark-toggle" id="bookmarkToggleBtn" title="نشانه‌گذاری‌های من">🔖</button>
+                </div>
+            </header>
+
+            <!-- کانتینر محتوای درس -->
+            <main class="content-area" id="mainScrollArea">
+                <div class="content-container" id="appContent">
+                </div>
+            </main>
+            
+        </div>
+    </div>
+
+
+    <!-- Search Modal -->
+    <div class="search-modal-overlay" id="searchOverlay"></div>
+    <div class="search-modal" id="searchModal">
+        <div class="search-input-wrapper">
+            <input type="text" id="searchInput" placeholder="جستجو در آموزش‌های CSS..." autocomplete="off">
+            <div class="shortcut-hint">ESC</div>
+        </div>
+        <div class="search-results" id="searchResults">
+            <div class="search-empty">عبارتی را برای جستجو وارد کنید.</div>
+        </div>
+    </div>
+
+    <!-- Bookmarks Panel -->
+    <div class="bookmarks-panel" id="bookmarksPanel">
+        <div class="bookmarks-header">
+            <span>نشانه‌گذاری‌های من</span>
+            <button class="close-btn" id="closeBookmarksBtn" style="position: relative; z-index: 99999; cursor: pointer; pointer-events: all; display: flex;" aria-label="بستن منو" onclick="document.getElementById('bookmarksPanel').classList.remove('open');">×</button>
+        </div>
+        <div class="bookmarks-list" id="bookmarksList">
+            <!-- Bookmarks populated here -->
+        </div>
+    </div>
+
+    <!-- Cheat Sheet Button -->
+    <button class="cheat-sheet-btn" id="cheatSheetBtn" title="تقلب‌نامه CSS">💡</button>
+
+    <!-- Cheat Sheet Modal -->
+    <div class="cheat-sheet-modal" id="cheatSheetModal">
+        <div class="cs-header">
+            <div class="cs-title">💡 تقلب‌نامه CSS3</div>
+            <button class="cs-close" id="closeCheatSheetBtn">×</button>
+        </div>
+        <div class="cs-content">
+            <div class="cs-grid">
+                <div class="cs-card">
+                    <h3>رنگ‌ها و متن (Colors & Text)</h3>
+                    <div class="cs-item"><span class="cs-tag">color: #f00;</span> <span class="cs-desc">رنگ متن</span></div>
+                    <div class="cs-item"><span class="cs-tag">background-color:</span> <span class="cs-desc">رنگ پس‌زمینه</span></div>
+                    <div class="cs-item"><span class="cs-tag">font-family:</span> <span class="cs-desc">نوع فونت</span></div>
+                    <div class="cs-item"><span class="cs-tag">font-weight:</span> <span class="cs-desc">ضخامت (bold, 700)</span></div>
+                    <div class="cs-item"><span class="cs-tag">text-align:</span> <span class="cs-desc">تراز متن (center)</span></div>
+                    <div class="cs-item"><span class="cs-tag">line-height:</span> <span class="cs-desc">فاصله خطوط</span></div>
+                </div>
+                <div class="cs-card">
+                    <h3>مدل جعبه‌ای (Box Model)</h3>
+                    <div class="cs-item"><span class="cs-tag">margin:</span> <span class="cs-desc">فاصله بیرونی</span></div>
+                    <div class="cs-item"><span class="cs-tag">padding:</span> <span class="cs-desc">فاصله داخلی</span></div>
+                    <div class="cs-item"><span class="cs-tag">border:</span> <span class="cs-desc">حاشیه (1px solid #000)</span></div>
+                    <div class="cs-item"><span class="cs-tag">width / height:</span> <span class="cs-desc">عرض و ارتفاع</span></div>
+                    <div class="cs-item"><span class="cs-tag">box-sizing:</span> <span class="cs-desc">محاسبه ابعاد (border-box)</span></div>
+                </div>
+                <div class="cs-card">
+                    <h3>فلکس و گرید (Flex & Grid)</h3>
+                    <div class="cs-item"><span class="cs-tag">display: flex;</span> <span class="cs-desc">فعال‌سازی فلکس</span></div>
+                    <div class="cs-item"><span class="cs-tag">justify-content:</span> <span class="cs-desc">تراز محور اصلی</span></div>
+                    <div class="cs-item"><span class="cs-tag">align-items:</span> <span class="cs-desc">تراز محور فرعی</span></div>
+                    <div class="cs-item"><span class="cs-tag">display: grid;</span> <span class="cs-desc">فعال‌سازی گرید</span></div>
+                    <div class="cs-item"><span class="cs-tag">grid-template-columns:</span> <span class="cs-desc">تعریف ستون‌ها</span></div>
+                    <div class="cs-item"><span class="cs-tag">gap:</span> <span class="cs-desc">فاصله بین آیتم‌ها</span></div>
+                </div>
+                <div class="cs-card">
+                    <h3>موقعیت و گرافیک (Pos & Gfx)</h3>
+                    <div class="cs-item"><span class="cs-tag">position:</span> <span class="cs-desc">موقعیت (relative, absolute)</span></div>
+                    <div class="cs-item"><span class="cs-tag">z-index:</span> <span class="cs-desc">عمق روی هم افتادن</span></div>
+                    <div class="cs-item"><span class="cs-tag">border-radius:</span> <span class="cs-desc">گردی گوشه‌ها</span></div>
+                    <div class="cs-item"><span class="cs-tag">box-shadow:</span> <span class="cs-desc">سایه دادن به باکس</span></div>
+                    <div class="cs-item"><span class="cs-tag">transition:</span> <span class="cs-desc">انیمیشن نرم حالت‌ها</span></div>
+                    <div class="cs-item"><span class="cs-tag">@media:</span> <span class="cs-desc">کوئری برای ریسپانسیو</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js?v=1786271853"></script>
+    <script src="js/app.js?v=1786271853"></script>
+</body>
+</html>

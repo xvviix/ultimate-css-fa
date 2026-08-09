@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS/HTML Sandbox | Ultimate Mastery</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Vazirmatn:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --border: #30363d;
+            --text: #c9d1d9;
+            --primary: #3b82f6;
+            --accent: #ec4899;
+            --font-code: 'JetBrains Mono', monospace;
+            --font-fa: 'Vazirmatn', sans-serif;
+            --font-en: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-fa);
+            background-color: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--surface);
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-en);
+            font-weight: 700;
+            color: #8b949e;
+            direction: ltr;
+            font-size: 0.95rem;
+        }
+
+        .mac-dots { display: flex; gap: 8px; }
+        .mac-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .mac-dot.red { background: #ff5f56; }
+        .mac-dot.yellow { background: #ffbd2e; }
+        .mac-dot.green { background: #27c93f; }
+
+        .actions { display: flex; gap: 10px; }
+        .btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-family: var(--font-fa);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:hover { background: var(--border); }
+        .btn.primary { background: var(--primary); border-color: var(--primary); color: white; }
+        .btn.primary:hover { background: #2563eb; }
+        .btn.accent { background: var(--accent); border-color: var(--accent); color: white; }
+        .btn.accent:hover { background: #db2777; }
+
+        .workspace {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+        }
+        
+        @media (min-width: 768px) {
+            .workspace { flex-direction: row; }
+        }
+
+        .editors-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-bottom: 2px solid var(--border);
+        }
+
+        @media (min-width: 768px) {
+            .editors-panel {
+                border-bottom: none;
+                border-left: 2px solid var(--border); /* RTL left border */
+            }
+        }
+
+        .editor-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-section:first-child {
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-header {
+            background: #1c2128;
+            padding: 6px 16px;
+            font-family: var(--font-en);
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            direction: ltr;
+        }
+
+        .code-area {
+            flex: 1;
+            position: relative;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        .editor-textarea, .editor-highlight {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%; height: 100%;
+            padding: 20px;
+            margin: 0;
+            font-family: var(--font-code);
+            font-size: 15px;
+            line-height: 1.6;
+            tab-size: 4;
+            white-space: pre;
+            overflow-wrap: normal;
+            overflow: auto;
+            direction: ltr;
+            border: none;
+            outline: none;
+        }
+
+        .editor-textarea {
+            color: transparent;
+            background: transparent;
+            caret-color: var(--text);
+            z-index: 2;
+            resize: none;
+        }
+        .editor-textarea::selection { background: rgba(121, 192, 255, 0.25); color: transparent; }
+
+        .editor-highlight { color: #c9d1d9; z-index: 1; pointer-events: none; }
+
+        /* HTML Syntax */
+        .html-hl .hl-tag { color: #7ee787; }
+        .html-hl .hl-attr { color: #79c0ff; }
+        .html-hl .hl-string { color: #a5d6ff; }
+        .html-hl .hl-punct { color: #8b949e; }
+        
+        /* CSS Syntax */
+        .css-hl .hl-selector { color: #ff7b72; }
+        .css-hl .hl-prop { color: #79c0ff; }
+        .css-hl .hl-val { color: #a5d6ff; }
+        .css-hl .hl-punct { color: #8b949e; }
+
+        .preview-panel {
+            flex: 1;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-header {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-bottom: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .preview-iframe {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: white;
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            z-index: 100000;
+            transition: bottom 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: bold;
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+            pointer-events: none;
+        }
+        .toast-notification.show { bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="actions">
+            <button class="btn accent" id="runBtn" title="اجرای دستی کدها">▶ رندر (Run)</button>
+            <button class="btn" id="formatBtn" title="مرتب‌سازی HTML">🪄 مرتب‌سازی</button>
+            <button class="btn" id="clearBtn">🗑️ پاک کردن</button>
+        </div>
+        <div class="title">
+            CSS / HTML Sandbox
+            <div class="mac-dots">
+                <div class="mac-dot green"></div>
+                <div class="mac-dot yellow"></div>
+                <div class="mac-dot red"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="workspace">
+        
+        <!-- Preview -->
+        <div class="preview-panel">
+            <div class="preview-header">
+                <span>خروجی زنده (Live Preview)</span>
+                <span id="autoRunStatus" style="color: #10b981; font-size: 0.8rem;">● Auto-run</span>
+            </div>
+            <iframe id="previewIframe" class="preview-iframe" sandbox="allow-scripts allow-modals allow-forms"></iframe>
+        </div>
+
+        <!-- Editors -->
+        <div class="editors-panel">
+            
+            <!-- HTML Section -->
+            <div class="editor-section">
+                <div class="panel-header">
+                    <span>index.html</span>
+                </div>
+                <div class="code-area">
+                    <pre class="editor-highlight html-hl" id="htmlHighlight" aria-hidden="true"></pre>
+                    <textarea class="editor-textarea" id="htmlEditor" spellcheck="false"></textarea>
+                </div>
+            </div>
+
+            <!-- CSS Section -->
+            <div class="editor-section">
+                <div class="panel-header">
+                    <span>style.css</span>
+                </div>
+                <div class="code-area">
+                    <pre class="editor-highlight css-hl" id="cssHighlight" aria-hidden="true"></pre>
+                    <textarea class="editor-textarea" id="cssEditor" spellcheck="false"></textarea>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const htmlEditor = document.getElementById('htmlEditor');
+        const cssEditor = document.getElementById('cssEditor');
+        const htmlHighlight = document.getElementById('htmlHighlight');
+        const cssHighlight = document.getElementById('cssHighlight');
+        const iframe = document.getElementById('previewIframe');
+        
+        let autoRun = true;
+
+        const initialHTML = `<div class="card">
+  <h2>محیط تمرین زنده 🎨</h2>
+  <p>شما می‌توانید در این محیط به صورت نامحدود کدهای HTML و CSS بنویسید و قدرت طراحی خود را بسنجید.</p>
+  <button>کلیک کن!</button>
+</div>`;
+
+        const initialCSS = `body {
+  background-color: #f1f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+  text-align: center;
+  max-width: 400px;
+}
+
+h2 {
+  color: #3b82f6;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+button {
+  background: #ec4899;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}`;
+
+        // Syntax Highlighters
+        function highlightHTML(code) {
+            let html = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            html = html.replace(/(&lt;\/?)([a-zA-Z0-9\-]+)(.*?)(\/?&gt;)/g, (match, p1, tag, attrs, p4) => {
+                let highlightedAttrs = attrs.replace(/([a-zA-Z0-9\-]+)(?:(=)(&quot;.*?&quot;|'.*?'|[^\s&gt;]+))?/g, (m, attrName, eq, attrVal) => {
+                    let res = `<span class="hl-attr">${attrName}</span>`;
+                    if (eq && attrVal) res += `<span class="hl-punct">${eq}</span><span class="hl-string">${attrVal}</span>`;
+                    return res;
+                });
+                return `<span class="hl-punct">${p1}</span><span class="hl-tag">${tag}</span>${highlightedAttrs}<span class="hl-punct">${p4}</span>`;
+            });
+            return html;
+        }
+
+        function highlightCSS(code) {
+            let text = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            text = text.replace(/([^{}]+)\{([^{}]+)\}/g, (match, selector, block) => {
+                let highlightedBlock = block.replace(/([a-zA-Z0-9\-]+)\s*:\s*([^;]+)(;?)/g, (m, prop, val, semi) => {
+                    return `<span class="hl-prop">${prop}</span><span class="hl-punct">:</span> <span class="hl-val">${val}</span><span class="hl-punct">${semi}</span>`;
+                });
+                return `<span class="hl-selector">${selector}</span><span class="hl-punct">{</span>${highlightedBlock}<span class="hl-punct">}</span>`;
+            });
+            return text;
+        }
+
+        function updateEditors() {
+            htmlHighlight.innerHTML = highlightHTML(htmlEditor.value) + '<br>';
+            cssHighlight.innerHTML = highlightCSS(cssEditor.value) + '<br>';
+            if(autoRun) renderPreview();
+        }
+
+        function renderPreview() {
+            const h = htmlEditor.value;
+            const c = cssEditor.value;
+            const baseStyles = `<style>body{font-family:system-ui,-apple-system,sans-serif; direction:rtl; margin:0;} ${c}</style>`;
+            iframe.srcdoc = baseStyles + h;
+        }
+
+        function showToast(msg) {
+            let toast = document.getElementById('globalToast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'globalToast';
+                toast.className = 'toast-notification';
+                document.body.appendChild(toast);
+            }
+            toast.innerText = msg;
+            toast.classList.add('show');
+            if(window.toastTimeout) clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // Setup Editors Sync & Tab
+        [ {ta: htmlEditor, pre: htmlHighlight}, {ta: cssEditor, pre: cssHighlight} ].forEach(pair => {
+            pair.ta.addEventListener('scroll', () => {
+                pair.pre.scrollTop = pair.ta.scrollTop;
+                pair.pre.scrollLeft = pair.ta.scrollLeft;
+            });
+            
+            pair.ta.addEventListener('input', updateEditors);
+            
+            pair.ta.addEventListener('keydown', (e) => {
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    const start = pair.ta.selectionStart;
+                    const end = pair.ta.selectionEnd;
+                    pair.ta.value = pair.ta.value.substring(0, start) + '  ' + pair.ta.value.substring(end);
+                    pair.ta.selectionStart = pair.ta.selectionEnd = start + 2;
+                    updateEditors();
+                }
+            });
+        });
+
+        // Buttons
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            htmlEditor.value = '';
+            cssEditor.value = '';
+            updateEditors();
+            htmlEditor.focus();
+            showToast('محیط کار پاک شد 🗑️');
+        });
+
+        document.getElementById('runBtn').addEventListener('click', () => {
+            renderPreview();
+            showToast('رندر انجام شد ▶');
+        });
+
+        document.getElementById('formatBtn').addEventListener('click', () => {
+            // Basic HTML formatting
+            let code = htmlEditor.value;
+            let formatted = '';
+            let indent = 0;
+            for (let line of code.split('\\n')) {
+                line = line.trim();
+                if (!line) continue;
+                if (line.match(/^<\/[a-zA-Z0-9\-]+>/)) indent = Math.max(0, indent - 1);
+                formatted += '  '.repeat(indent) + line + '\\n';
+                if (line.match(/<[a-zA-Z0-9\-]+[^>]*>/) && !line.match(/<\/[a-zA-Z0-9\-]+>/) && !line.match(/<img|<input|<br|<hr|<meta|<link/)) {
+                    indent++;
+                }
+            }
+            htmlEditor.value = formatted.trim();
+            updateEditors();
+            showToast('کدهای HTML مرتب شدند 🪄');
+        });
+
+        // Init
+        htmlEditor.value = initialHTML;
+        cssEditor.value = initialCSS;
+        updateEditors();
+    </script>
+</body>
+</html>
